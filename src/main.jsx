@@ -1,8 +1,19 @@
-import { createRoot } from 'react-dom/client'
-import './index.css'
+//component import
+import { Toaster } from 'react-hot-toast'
 import App from './App.jsx'
+//css import
+import './index.css'
+//  libraries import
+import { createRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
+import { Provider } from 'react-redux'
+import store from './Redux/Store.js'
 
 createRoot(document.getElementById('root')).render(
-    <App />
-
+  <Provider store={store}>
+    <BrowserRouter>
+        <App />
+        <Toaster/>
+    </BrowserRouter>
+</Provider>
 )
